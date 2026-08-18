@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Rashmi aka Riyaaa! 🌻✨</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Comfortaa:wght@700&display=swap');
+
+    :root {
+      --bg-yellow: #FEF9C3;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --accent-yellow: #FDE047;
+      --border-amber: #F59E0B;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FEF9C3;
+      background-image: 
+        radial-gradient(#FDE047 1.5px, transparent 1.5px), 
+        radial-gradient(#FCD34D 1.5px, #FEF9C3 1.5px);
+      background-size: 60px 60px;
+      background-position: 0 0, 30px 30px;
+      overflow-x: hidden;
+    }
+
+    .font-fun {
+      font-family: 'Fredoka', cursive;
+    }
+
+    .font-title {
+      font-family: 'Comfortaa', cursive;
+    }
+
+    /* Glassmorphism Card Style */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 3px solid #FCD34D;
+      box-shadow: 0 10px 25px -5px rgba(217, 119, 6, 0.15), 0 8px 10px -6px rgba(217, 119, 6, 0.1);
+    }
+
+    .glass-card-hover {
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 30px -10px rgba(217, 119, 6, 0.25);
+      border-color: #F59E0B;
+    }
+
+    /* Floating elements animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(4deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 15px rgba(245, 158, 11, 0.6)); }
+      50% { filter: drop-shadow(0 0 28px rgba(245, 158, 11, 0.9)); }
+    }
+
+    .floating-element {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .sunflower-spin {
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Flame Animation */
+    .candle-flame {
+      background: linear-gradient(to top, #ff9d00, #ffeb3b, #ffffff);
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 12px #ff9d00, 0 0 20px #ffeb3b;
+      animation: flicker 0.6s infinite alternate;
+      transform-origin: center bottom;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      100% { transform: scale(1.15) rotate(2deg); opacity: 1; }
+    }
+
+    .smoke {
+      position: absolute;
+      width: 8px;
+      height: 20px;
+      background: rgba(180, 180, 180, 0.6);
+      border-radius: 10px;
+      animation: rise 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+      100% { transform: translateY(-40px) scale(2); opacity: 0; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FEF3C7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F59E0B;
+      border-radius: 10px;
+    }
+
+    /* Polaroid frame effect */
+    .polaroid {
+      background: white;
+      padding: 12px 12px 24px 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.05) !important;
+      box-shadow: 0 15px 30px rgba(180, 83, 9, 0.2);
+      z-index: 20;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen text-amber-950 flex flex-col justify-between relative selection:bg-amber-300 selection:text-amber-950">
+
+  <!-- Background Floating Sunflowers -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute top-10 left-5 text-amber-300 opacity-40 text-6xl floating-element" style="animation-delay: 0s;">🌻</div>
+    <div class="absolute top-1/4 right-8 text-amber-400 opacity-40 text-5xl floating-element" style="animation-delay: 1s;">✨</div>
+    <div class="absolute bottom-1/3 left-8 text-yellow-500 opacity-30 text-7xl floating-element" style="animation-delay: 2s;">🌻</div>
+    <div class="absolute bottom-10 right-10 text-amber-300 opacity-40 text-6xl floating-element" style="animation-delay: 1.5s;">🎈</div>
+  </div>
+
+  <!-- Top Navigation & Audio Banner -->
+  <header class="w-full py-4 px-6 max-w-6xl mx-auto flex justify-between items-center z-10">
+    <div class="flex items-center gap-2 bg-amber-200/80 backdrop-blur border border-amber-300 px-4 py-2 rounded-full shadow-sm">
+      <span class="text-xl">🌻</span>
+      <span class="font-bold text-amber-900 tracking-wide text-sm md:text-base">Rashmi Day '26</span>
+    </div>
+    
+    <button id="soundToggle" class="bg-amber-400 hover:bg-amber-500 text-amber-950 px-4 py-2 rounded-full font-bold text-sm shadow flex items-center gap-2 transition-all active:scale-95">
+      <i data-lucide="volume-2" class="w-4 h-4"></i>
+      <span>Sound Effects: ON</span>
+    </button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative z-10 text-center px-4 pt-6 pb-12 max-w-4xl mx-auto">
+    <!-- Birthday Badge -->
+    <div class="inline-flex items-center gap-2 bg-amber-300/90 text-amber-950 px-5 py-2 rounded-full font-bold text-sm uppercase tracking-wider mb-6 border-2 border-amber-400 shadow-sm animate-bounce">
+      <i data-lucide="sparkles" class="w-4 h-4 text-amber-800"></i>
+      <span>It's Riyaaa's Special Day!</span>
+      <i data-lucide="sparkles" class="w-4 h-4 text-amber-800"></i>
+    </div>
+
+    <!-- Main Heading -->
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-amber-950 font-fun tracking-tight leading-tight mb-4">
+      Happy Birthday, <br class="sm:hidden" />
+      <span class="text-amber-600 relative inline-block underline decoration-wavy decoration-amber-400">
+        Rashmi!
+      </span>
+    </h1>
+
+    <div class="flex items-center justify-center gap-3 my-3">
+      <span class="h-0.5 w-12 bg-amber-300 rounded-full"></span>
+      <p class="text-xl sm:text-2xl font-bold text-amber-800 font-title bg-amber-200/70 px-4 py-1.5 rounded-2xl border border-amber-300">
+        AKA <span class="text-amber-900 font-extrabold">Riyaaa ☀️</span>
+      </p>
+      <span class="h-0.5 w-12 bg-amber-300 rounded-full"></span>
+    </div>
+
+    <p class="mt-4 text-base sm:text-lg text-amber-900 max-w-2xl mx-auto font-medium leading-relaxed">
+      A little online corner built to celebrate the most thoughtful, caring, and downright awesome person around. No over-the-top drama—just 100% genuine good vibes for you!
+    </p>
+
+    <!-- Call to Action Celebration Button -->
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <button id="heroConfettiBtn" class="bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-500 hover:to-yellow-500 text-amber-950 font-bold text-lg px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center gap-3 border-2 border-yellow-300">
+        <i data-lucide="party-popper" class="w-6 h-6"></i>
+        <span>Trigger Celebration Cannon!</span>
+      </button>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 z-10 space-y-12 mb-16">
+
+    <!-- Interactive Virtual Cake Blowing Section -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-32 h-32 bg-yellow-300/30 rounded-full blur-xl pointer-events-none"></div>
+      
+      <div class="max-w-xl mx-auto">
+        <div class="inline-block bg-amber-200 text-amber-900 font-bold px-4 py-1 rounded-full text-xs uppercase tracking-wider mb-2">
+          Interactive Wish Maker
+        </div>
+        <h2 class="text-3xl font-extrabold text-amber-950 font-fun mb-2">Make a Wish & Blow the Candle! 🎂</h2>
+        <p class="text-amber-800 text-sm sm:text-base mb-6">
+          Click or tap the flame on the cake to blow out the candle and launch your birthday wishes into the universe!
+        </p>
+
+        <!-- Dynamic Visual Cake -->
+        <div class="relative my-8 flex flex-col items-center justify-center cursor-pointer group select-none" id="cakeContainer">
+          
+          <!-- Candle & Flame -->
+          <div class="relative flex flex-col items-center mb-[-4px] z-10">
+            <!-- Candle Flame -->
+            <div id="candleFlame" class="candle-flame w-6 h-10 mb-1 cursor-pointer transition-all duration-300 hover:scale-125"></div>
+            <!-- Candle Body -->
+            <div class="w-4 h-16 bg-gradient-to-r from-amber-300 via-amber-100 to-amber-300 rounded-t-sm border border-amber-400 shadow-sm relative overflow-hidden">
+              <div class="absolute inset-0 bg-red-400 opacity-40 rotate-45 transform translate-y-2"></div>
+              <div class="absolute inset-0 bg-red-400 opacity-40 rotate-45 transform -translate-y-4"></div>
+            </div>
+          </div>
+
+          <!-- Cake Layers -->
+          <div class="w-48 sm:w-64 h-12 bg-amber-200 rounded-t-2xl border-t-4 border-x-4 border-amber-300 relative flex items-center justify-around overflow-hidden shadow-inner">
+            <!-- Frosting Drips -->
+            <div class="absolute top-0 inset-x-0 h-4 bg-white rounded-b-xl opacity-90 shadow-sm"></div>
+            <span class="text-xl">🍓</span>
+            <span class="text-xl">🌼</span>
+            <span class="text-xl">🍓</span>
+          </div>
+          
+          <div class="w-60 sm:w-80 h-16 bg-amber-300 rounded-b-2xl border-4 border-amber-400 relative flex items-center justify-center shadow-lg">
+            <span class="font-fun font-bold text-amber-900 text-lg tracking-wider">RASHMI (RIYAAA)</span>
+          </div>
+
+          <!-- Cake Plate -->
+          <div class="w-72 sm:w-96 h-4 bg-amber-100 rounded-full border-2 border-amber-300 shadow-md mt-1"></div>
+        </div>
+
+        <div id="wishStatus" class="min-h-[40px] flex items-center justify-center">
+          <p class="text-amber-800 font-bold bg-amber-100/80 px-4 py-2 rounded-xl border border-amber-300 inline-block">
+            ✨ Candle is lit! Tap the flame to blow it out.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appreciation Cards: Caringness, Vibe, Dependability -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Card 1: Caring & Thoughtful -->
+      <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-14 h-14 bg-amber-200 text-amber-900 rounded-2xl flex items-center justify-center mb-5 border-2 border-amber-300 text-2xl shadow-sm">
+            🤝
+          </div>
+          <h3 class="text-2xl font-bold text-amber-950 font-fun mb-3">Pure Caring Heart</h3>
+          <p class="text-amber-900 text-sm sm:text-base leading-relaxed">
+            If looking out for others was a Olympic sport, you'd take home gold every single time. From quietly checking in on people to noticing the subtle things nobody else catches—your empathy is legendary.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-amber-200/80 flex items-center gap-2 text-xs font-bold text-amber-800">
+          <i data-lucide="heart" class="w-4 h-4 text-amber-600 fill-amber-400"></i>
+          <span>Always looking out for the squad</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Sunflower Vibes -->
+      <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-14 h-14 bg-amber-200 text-amber-900 rounded-2xl flex items-center justify-center mb-5 border-2 border-amber-300 text-2xl shadow-sm">
+            🌻
+          </div>
+          <h3 class="text-2xl font-bold text-amber-950 font-fun mb-3">Sunflower Energy</h3>
+          <p class="text-amber-900 text-sm sm:text-base leading-relaxed">
+            There’s a reason everyone calls you sunflower-like! You light up group chats and conversations naturally without even trying. Warm, welcoming, and genuinely refreshing to be around.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-amber-200/80 flex items-center gap-2 text-xs font-bold text-amber-800">
+          <i data-lucide="sun" class="w-4 h-4 text-amber-600"></i>
+          <span>Instant mood lifter</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Rock Solid Friend -->
+      <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-14 h-14 bg-amber-200 text-amber-900 rounded-2xl flex items-center justify-center mb-5 border-2 border-amber-300 text-2xl shadow-sm">
+            🛡️
+          </div>
+          <h3 class="text-2xl font-bold text-amber-950 font-fun mb-3">Zero Drama, 100% Real</h3>
+          <p class="text-amber-900 text-sm sm:text-base leading-relaxed">
+            No fake fluff or pointless pretense. Riyaaa is as real and dependable as they come. Grounded in common sense, always keeping it real, and forever standing up for your friends.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-amber-200/80 flex items-center gap-2 text-xs font-bold text-amber-800">
+          <i data-lucide="shield-check" class="w-4 h-4 text-amber-600"></i>
+          <span>10/10 Trustworthy</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Interactive Vibe & Fact Generator -->
+    <section class="glass-card rounded-3xl p-8 text-center border-2 border-amber-400 relative overflow-hidden">
+      <div class="max-w-2xl mx-auto">
+        <div class="w-12 h-12 bg-amber-300 rounded-full flex items-center justify-center mx-auto mb-3 text-amber-950 shadow">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <h2 class="text-3xl font-extrabold text-amber-950 font-fun mb-2">The "Why Riyaaa Is Cool" Fact Machine 🤖</h2>
+        <p class="text-amber-800 text-sm mb-6">Click to reveal scientifically unverified but 100% accurate facts about Rashmi!</p>
+
+        <div id="factDisplay" class="bg-amber-100/90 border-2 border-dashed border-amber-300 rounded-2xl p-6 my-4 min-h-[90px] flex items-center justify-center text-lg sm:text-xl font-bold text-amber-900 shadow-inner transition-all duration-300">
+          "Tap the button below for your certified positive energy dose!"
+        </div>
+
+        <button id="genFactBtn" class="bg-amber-900 hover:bg-amber-800 text-amber-100 font-bold px-6 py-3 rounded-2xl shadow-md transition-all active:scale-95 inline-flex items-center gap-2 mt-2">
+          <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+          <span>Generate Good Fact</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Memory & Highlight Photo Wall (Custom Polaroid Snapshots) -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
+        <div>
+          <h2 class="text-3xl font-extrabold text-amber-950 font-fun">Moments & Vibe Snapshots 📸</h2>
+          <p class="text-amber-800 text-sm">Visual reminders of what makes Riyaaa extra special.</p>
+        </div>
+        <span class="bg-amber-200 text-amber-900 px-4 py-1.5 rounded-full font-bold text-xs uppercase tracking-wider border border-amber-300">
+          Memory Reel
+        </span>
+      </div>
+
+      <!-- Polaroid Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        
+        <!-- Polaroid 1 -->
+        <div class="polaroid rounded-xl transform -rotate-2">
+          <div class="w-full h-48 bg-amber-100 rounded-lg overflow-hidden relative flex items-center justify-center border border-amber-200">
+            <!-- Decorative Canvas Visual -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-amber-300/40 to-yellow-100 flex items-center justify-center">
+              <span class="text-6xl">🌻</span>
+            </div>
+            <span class="absolute bottom-2 right-2 bg-white/80 px-2 py-0.5 rounded text-[10px] font-bold text-amber-800">100% Brightness</span>
+          </div>
+          <p class="font-fun text-amber-900 font-bold text-center mt-3 text-base">Always Brightening Rooms</p>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid rounded-xl transform rotate-2">
+          <div class="w-full h-48 bg-amber-100 rounded-lg overflow-hidden relative flex items-center justify-center border border-amber-200">
+            <div class="absolute inset-0 bg-gradient-to-tr from-yellow-200 to-amber-200 flex items-center justify-center">
+              <span class="text-6xl">☕</span>
+            </div>
+            <span class="absolute bottom-2 right-2 bg-white/80 px-2 py-0.5 rounded text-[10px] font-bold text-amber-800">Comfort Person</span>
+          </div>
+          <p class="font-fun text-amber-900 font-bold text-center mt-3 text-base">The Ultimate Listener</p>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid rounded-xl transform -rotate-1">
+          <div class="w-full h-48 bg-amber-100 rounded-lg overflow-hidden relative flex items-center justify-center border border-amber-200">
+            <div class="absolute inset-0 bg-gradient-to-tr from-amber-400/30 to-yellow-300/30 flex items-center justify-center">
+              <span class="text-6xl">🎂</span>
+            </div>
+            <span class="absolute bottom-2 right-2 bg-white/80 px-2 py-0.5 rounded text-[10px] font-bold text-amber-800">Level Up</span>
+          </div>
+          <p class="font-fun text-amber-900 font-bold text-center mt-3 text-base">Best Year Ahead!</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mini Game: Pop the Birthday Balloons! -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8 text-center border-2 border-amber-400">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-3xl font-extrabold text-amber-950 font-fun mb-2">Pop the Balloons! 🎈</h2>
+        <p class="text-amber-800 text-sm mb-4">Click as many balloons as you can to catch birthday luck points!</p>
+
+        <!-- Game Controls / Scoreboard -->
+        <div class="flex items-center justify-center gap-6 mb-6">
+          <div class="bg-amber-200 px-4 py-2 rounded-xl border border-amber-300 font-bold text-amber-900">
+            Score: <span id="scoreVal" class="text-xl text-amber-950 font-fun">0</span>
+          </div>
+          <button id="resetGameBtn" class="bg-amber-300 hover:bg-amber-400 text-amber-950 text-xs font-bold px-3 py-2 rounded-lg transition-colors">
+            Reset Balloons
+          </button>
+        </div>
+
+        <!-- Balloon Arena -->
+        <div id="balloonArena" class="min-h-[220px] bg-amber-100/60 rounded-2xl border-2 border-dashed border-amber-300 p-4 flex flex-wrap items-center justify-center gap-6 relative overflow-hidden">
+          <!-- Balloons rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Message Jar / Wish Board -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 bg-amber-300 rounded-full flex items-center justify-center mx-auto mb-2 text-amber-950 shadow">
+            <i data-lucide="message-square-heart" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-3xl font-extrabold text-amber-950 font-fun">Birthday Wish Jar 🏺</h2>
+          <p class="text-amber-800 text-sm">Leave a quick birthday note or wholesome wish for Rashmi!</p>
+        </div>
+
+        <!-- Input Form -->
+        <form id="wishForm" class="space-y-4 mb-8 bg-amber-100/70 p-4 sm:p-6 rounded-2xl border border-amber-300">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-amber-900 mb-1">Your Name</label>
+              <input type="text" id="wishAuthor" placeholder="e.g. A well-wisher" required class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none bg-white font-medium text-amber-900 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-amber-900 mb-1">Vibe Tag</label>
+              <select id="wishTag" class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none bg-white font-medium text-amber-900 text-sm">
+                <option value="🌻 Sunflower Cheer">🌻 Sunflower Cheer</option>
+                <option value="🎉 Party Energy">🎉 Party Energy</option>
+                <option value="🌟 Big Win Year">🌟 Big Win Year</option>
+                <option value="🍰 Extra Cake">🍰 Extra Cake</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-amber-900 mb-1">Your Message</label>
+            <textarea id="wishText" rows="2" placeholder="Write something wholesome for Riyaaa..." required class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none bg-white font-medium text-amber-900 text-sm resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-amber-950 font-bold py-3 rounded-xl shadow transition-all active:scale-95 flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Add Note to Jar</span>
+          </button>
+        </form>
+
+        <!-- Messages Feed -->
+        <div id="wishesContainer" class="space-y-4 max-h-[350px] overflow-y-auto pr-2">
+          <!-- Messages inserted dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-amber-300/80 border-t-2 border-amber-400 py-8 px-4 text-center z-10">
+    <div class="max-w-4xl mx-auto space-y-2">
+      <p class="font-fun text-xl font-bold text-amber-950">
+        Happy Birthday Rashmi / Riyaaa! 🌻✨
+      </p>
+      <p class="text-amber-800 text-xs sm:text-sm font-semibold">
+        May your year ahead be as warm, cheerful, and caring as you are!
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Application Engine -->
+  <script>
+    // --- Audio Sound Engine (Web Audio API) ---
+    let soundEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playChime(freq = 523.25, type = 'sine', duration = 0.2) {
+      if (!soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        console.log('Audio playback prevented');
+      }
+    }
+
+    // Toggle Sound Button
+    const soundToggle = document.getElementById('soundToggle');
+    soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.innerHTML = soundEnabled 
+        ? `<i data-lucide="volume-2" class="w-4 h-4"></i><span>Sound Effects: ON</span>`
+        : `<i data-lucide="volume-x" class="w-4 h-4"></i><span>Sound Effects: OFF</span>`;
+      lucide.createIcons();
+    });
+
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // --- Hero Confetti Celebration ---
+    const heroConfettiBtn = document.getElementById('heroConfettiBtn');
+    heroConfettiBtn.addEventListener('click', () => {
+      playChime(659.25, 'triangle', 0.4);
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#FDE047', '#F59E0B', '#FFFFFF', '#FEF08A', '#FBBF24']
+      });
+    });
+
+    // --- Candle Blowing Engine ---
+    let candleLit = true;
+    const candleFlame = document.getElementById('candleFlame');
+    const cakeContainer = document.getElementById('cakeContainer');
+    const wishStatus = document.getElementById('wishStatus');
+
+    function blowOutCandle() {
+      if (!candleLit) return;
+      candleLit = false;
+      
+      // Play celebration chime series
+      playChime(523.25, 'sine', 0.2);
+      setTimeout(() => playChime(659.25, 'sine', 0.2), 150);
+      setTimeout(() => playChime(783.99, 'sine', 0.4), 300);
+
+      // Flame disappearance + smoke animation
+      candleFlame.style.opacity = '0';
+      candleFlame.style.transform = 'scale(0)';
+      
+      const smoke = document.createElement('div');
+      smoke.className = 'smoke';
+      candleFlame.parentNode.insertBefore(smoke, candleFlame);
+
+      // Trigger high intensity confetti burst
+      confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.5 },
+        colors: ['#FDE047', '#F59E0B', '#FFFFFF', '#FEF08A']
+      });
+
+      wishStatus.innerHTML = `
+        <div class="bg-amber-300 text-amber-950 font-bold px-6 py-3 rounded-2xl border-2 border-amber-400 shadow animate-bounce text-base sm:text-lg">
+          🎉 Wish Granted! May your year ahead be absolutely incredible, Riyaaa! 🎉
+        </div>
+      `;
+    }
+
+    candleFlame.addEventListener('click', blowOutCandle);
+    cakeContainer.addEventListener('click', blowOutCandle);
+
+    // --- Fact & Vibe Generator Engine ---
+    const facts = [
+      "Rashmi possesses an unbeatable combination of genuine empathy and solid practical wisdom.",
+      "Science shows that 9 out of 10 group conversations improve by 200% when Riyaaa joins.",
+      "She has an uncanny knack for remembering tiny details that make people feel deeply valued.",
+      "Brings 100% warm sunflower energy everywhere she goes, no battery recharged needed!",
+      "Consistently real, wonderfully dependable, and an overall elite tier friend.",
+      "Her default state is looking out for everyone else's comfort and happiness."
+    ];
+
+    const factDisplay = document.getElementById('factDisplay');
+    const genFactBtn = document.getElementById('genFactBtn');
+
+    genFactBtn.addEventListener('click', () => {
+      playChime(440, 'sine', 0.15);
+      factDisplay.style.opacity = '0.3';
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * facts.length);
+        factDisplay.textContent = `"${facts[randomIndex]}"`;
+        factDisplay.style.opacity = '1';
+      }, 200);
+    });
+
+    // --- Pop the Balloons Mini Game Engine ---
+    let score = 0;
+    const scoreVal = document.getElementById('scoreVal');
+    const balloonArena = document.getElementById('balloonArena');
+    const resetGameBtn = document.getElementById('resetGameBtn');
+
+    const balloonColors = [
+      'bg-amber-300 border-amber-400',
+      'bg-yellow-400 border-yellow-500',
+      'bg-amber-400 border-amber-500',
+      'bg-yellow-200 border-yellow-300',
+      'bg-amber-200 border-amber-300'
+    ];
+
+    function createBalloons(count = 8) {
+      balloonArena.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const balloon = document.createElement('div');
+        const colorClass = balloonColors[i % balloonColors.length];
+        
+        balloon.className = `w-14 h-18 sm:w-16 sm:h-20 rounded-full ${colorClass} border-2 flex items-center justify-center cursor-pointer transform hover:scale-110 active:scale-95 transition-all shadow-md relative select-none floating-element`;
+        balloon.style.animationDelay = `${(i * 0.3).toFixed(1)}s`;
+        
+        balloon.innerHTML = `
+          <span class="text-xs font-bold text-amber-950 font-fun">POP</span>
+          <div class="absolute -bottom-3 w-1 h-4 bg-amber-400"></div>
+        `;
+
+        balloon.addEventListener('click', () => {
+          playChime(800 + Math.random() * 300, 'triangle', 0.1);
+          score += 10;
+          scoreVal.textContent = score;
+
+          // Pop effect
+          balloon.style.transform = 'scale(1.4)';
+          balloon.style.opacity = '0';
+          setTimeout(() => balloon.remove(), 150);
+
+          // Small confetti splash on pop
+          confetti({
+            particleCount: 15,
+            spread: 40,
+            origin: { y: 0.7 },
+            colors: ['#FDE047', '#F59E0B']
+          });
+
+          // Re-populate if empty
+          if (balloonArena.children.length <= 1) {
+            setTimeout(() => createBalloons(6), 600);
+          }
+        });
+
+        balloonArena.appendChild(balloon);
+      }
+    }
+
+    resetGameBtn.addEventListener('click', () => {
+      score = 0;
+      scoreVal.textContent = score;
+      createBalloons(8);
+    });
+
+    // Initialize balloons game
+    createBalloons(8);
+
+    // --- Wish Jar State & Storage Engine ---
+    const wishForm = document.getElementById('wishForm');
+    const wishAuthor = document.getElementById('wishAuthor');
+    const wishTag = document.getElementById('wishTag');
+    const wishText = document.getElementById('wishText');
+    const wishesContainer = document.getElementById('wishesContainer');
+
+    // Default seed notes
+    const initialWishes = [
+      {
+        author: "Ankit",
+        tag: "🌻 Sunflower Cheer",
+        text: "Happy Birthday Rashmi! Thanks for always being the most sensible and caring friend in the group.",
+        date: "Today"
+      },
+      {
+        author: "Priya",
+        tag: "🍰 Extra Cake",
+        text: "Happy Birthday Riyaaa!! Hope you get to eat the biggest slice of cake today. Keep shining!",
+        date: "Today"
+      },
+      {
+        author: "Group Squad",
+        tag: "🌟 Big Win Year",
+        text: "Wishing you a year filled with happiness, good health, and zero stress. You deserve the best!",
+        date: "Today"
+      }
+    ];
+
+    function loadWishes() {
+      const stored = localStorage.getItem('riyaaa_birthday_wishes');
+      let wishes = stored ? JSON.parse(stored) : initialWishes;
+      renderWishes(wishes);
+    }
+
+    function renderWishes(wishes) {
+      wishesContainer.innerHTML = '';
+      wishes.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-white/80 p-4 rounded-2xl border border-amber-300 shadow-sm flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-amber-950 font-fun text-base">${escapeHtml(item.author)}</span>
+              <span class="bg-amber-200 text-amber-900 text-xs px-2.5 py-0.5 rounded-full font-semibold border border-amber-300">${escapeHtml(item.tag)}</span>
+            </div>
+            <p class="text-amber-900 text-sm leading-relaxed">${escapeHtml(item.text)}</p>
+          </div>
+          <div class="text-right text-[10px] text-amber-700 mt-2 font-medium">${item.date || 'Just now'}</div>
+        `;
+        wishesContainer.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      playChime(587.33, 'sine', 0.2);
+
+      const newWish = {
+        author: wishAuthor.value.trim(),
+        tag: wishTag.value,
+        text: wishText.value.trim(),
+        date: "Just now"
+      };
+
+      const stored = localStorage.getItem('riyaaa_birthday_wishes');
+      let wishes = stored ? JSON.parse(stored) : [...initialWishes];
+      wishes.unshift(newWish);
+
+      localStorage.setItem('riyaaa_birthday_wishes', JSON.stringify(wishes));
+      renderWishes(wishes);
+
+      // Reset form fields
+      wishAuthor.value = '';
+      wishText.value = '';
+
+      confetti({
+        particleCount: 30,
+        spread: 50,
+        origin: { y: 0.8 },
+        colors: ['#FDE047', '#F59E0B']
+      });
+    });
+
+    // Initial Load
+    loadWishes();
+  </script>
+</body>
+</html>
